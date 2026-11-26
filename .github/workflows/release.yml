@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   instaladores:
+    # Solo publica el dueño del repositorio, y nunca desde una copia (fork).
+    if: ${{ !github.event.repository.fork && github.actor == github.repository_owner }}
     strategy:
       fail-fast: false
       matrix:
