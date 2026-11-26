@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tonada</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Primera vez: descarga de componentes -->
+    <div id="setup" class="setup" hidden>
+      <div class="setup-card">
+        <img class="setup-logo" src="logo.svg" alt="" />
+        <h1>Preparando Tonada</h1>
+        <p class="muted">
+          Solo la primera vez se descargan, desde sus páginas oficiales, los programas que hacen el
+          trabajo. Son unos 150&nbsp;MB.
+        </p>
+        <div id="setup-list" class="setup-list"></div>
+        <p id="setup-error" class="setup-error" hidden></p>
+        <button id="setup-retry" class="btn primary" type="button" hidden>Reintentar</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="" />
+        <span>Tonada</span>
+      </div>
+      <button id="btn-settings" class="icon-btn" type="button" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="search">
+        <h1 class="headline">¿Qué quieres escuchar?</h1>
+        <form id="search-form" class="search-box">
+          <input
+            id="query"
+            type="text"
+            placeholder="Pega un enlace de YouTube o escribe el nombre de una canción"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btn-search" class="btn primary" type="submit">Buscar</button>
+        </form>
+        <p class="hint muted">Funciona con videos, listas de reproducción y YouTube Music.</p>
+      </section>
+
+      <section id="results" class="card results" hidden>
+        <div class="results-head">
+          <div class="results-heading">
+            <h2 id="results-title"></h2>
+            <p id="results-sub" class="muted"></p>
+          </div>
+          <button id="btn-full-list" class="btn ghost" type="button" hidden>Ver la lista completa</button>
+        </div>
+        <label id="check-all-wrap" class="check-all"><input id="check-all" type="checkbox" /> Seleccionar todo</label>
+        <ul id="entries" class="entries"></ul>
+        <div class="download-panel">
+          <div class="download-bar">
+            <label class="field">
+              <span>Formato</span>
+              <select id="format">
+                <option value="mp3">MP3 · 320 kbps</option>
+                <option value="m4a">M4A · AAC original</option>
+                <option value="original">Original · máxima fidelidad</option>
+                <option value="flac">FLAC · sin pérdida</option>
+                <option value="wav">WAV · para editar</option>
+              </select>
+            </label>
+            <button id="btn-download" class="btn primary big" type="button">Descargar</button>
+          </div>
+          <p id="format-hint" class="format-hint muted"></p>
+        </div>
+      </section>
+
+      <section class="queue">
+        <div class="queue-head">
+          <h2>Descargas <span id="queue-count" class="muted"></span></h2>
+          <button id="btn-clear" class="btn ghost small" type="button">Limpiar terminadas</button>
+        </div>
+        <ul id="queue" class="queue-list"></ul>
+        <p id="queue-empty" class="empty muted">Aún no hay descargas. Busca una canción para empezar.</p>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <span class="muted">Se guarda en</span>
+      <button id="btn-folder" class="path" type="button" title="Cambiar carpeta"></button>
+      <button id="btn-open-folder" class="btn ghost small" type="button">Abrir carpeta</button>
+    </footer>
+
+    <dialog id="settings" class="dialog">
+      <form method="dialog" class="dialog-inner">
+        <h2>Ajustes</h2>
+
+        <div class="setting">
+          <div>
+            <strong>Carpeta de descargas</strong>
+            <p id="set-folder" class="muted mono"></p>
+          </div>
+          <button id="set-folder-btn" class="btn ghost small" type="button">Cambiar</button>
+        </div>
+
+        <label class="setting toggle">
+          <div>
+            <strong>Poner la portada</strong>
+            <p class="muted">Guarda la miniatura del video como carátula de la canción.</p>
+          </div>
+          <input id="set-cover" type="checkbox" />
+        </label>
+
+        <label class="setting toggle">
+          <div>
+            <strong>Portada cuadrada</strong>
+            <p class="muted">Recorta la miniatura al centro, como un disco.</p>
+          </div>
+          <input id="set-square" type="checkbox" />
+        </label>
+
+        <label class="setting toggle">
+          <div>
+            <strong>Carpeta por lista</strong>
+            <p class="muted">Las canciones de una lista van a una carpeta con su nombre.</p>
+          </div>
+          <input id="set-playlist-folder" type="checkbox" />
+        </label>
+
+        <div class="setting">
+          <div>
+            <strong>Componentes</strong>
+            <p id="set-tools" class="muted"></p>
+          </div>
+          <button id="btn-update" class="btn ghost small" type="button">Buscar actualización</button>
+        </div>
+
+        <p class="legal muted">
+          Descarga solo audio que tengas permiso de guardar: tu propio contenido, obras con licencia
+          libre (Creative Commons, dominio público) o con permiso del autor. Respeta los derechos de
+          autor y las condiciones de YouTube.
+        </p>
+
+        <div class="dialog-actions">
+          <button id="btn-github" class="btn ghost small" type="button">Proyecto en GitHub</button>
+          <button class="btn primary" value="close">Cerrar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="main.js"></script>
+  </body>
+</html>
